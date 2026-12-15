@@ -1,110 +1,623 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101a17">
     <meta name="description" content="Critical Real">
-    <title>Critical Real Oy</title>
+    <title>Critical Real</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
+        :root {
+            color-scheme: dark;
+            --ink: #edf0e7;
+            --muted: #aab4a8;
+            --acid: #c9ef9a;
+            --line: rgb(237 240 231 / 18%);
+            --night: #101a17;
+        }
+
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
 
-        body, html {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        html {
+            min-width: 320px;
+            background: var(--night);
+            scroll-behavior: smooth;
         }
 
-        .background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            background-image: url('docs/images/croybackground.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            z-index: -1;
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--acid);
+            outline-offset: 5px;
+        }
+
+        .skip-link {
+            position: absolute;
+            z-index: 5;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.75rem 1rem;
+            transform: translateY(-160%);
+            color: var(--night);
+            background: var(--acid);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .hero {
+            position: relative;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            height: 100%;
-            padding: 20px;
+            min-height: 720px;
+            min-height: 100svh;
+            flex-direction: column;
+            overflow: hidden;
+            isolation: isolate;
+            background:
+                radial-gradient(ellipse at 70% 66%, rgb(73 111 80 / 32%), transparent 48%),
+                linear-gradient(180deg, #101a17 4%, #182821 58%, #263b2b 100%);
         }
 
-        .social-holder {
-            text-align: center;
+        .landscape {
+            position: absolute;
+            z-index: -2;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero::after {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgb(13 23 19 / 91%) 0%, rgb(13 23 19 / 72%) 36%, rgb(13 23 19 / 8%) 100%),
+                linear-gradient(180deg, rgb(13 23 19 / 30%) 0%, transparent 30%, transparent 68%, rgb(13 23 19 / 30%) 100%);
+            content: "";
+            pointer-events: none;
+        }
+
+        .site-header,
+        .hero-content,
+        .hero-bottom,
+        .site-footer {
+            width: min(100% - 112px, 1440px);
+            margin-inline: auto;
+        }
+
+        .site-header {
+            display: flex;
+            min-height: 100px;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .wordmark {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 650;
+            letter-spacing: 0.12em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .mark {
+            width: 26px;
+            height: 26px;
+            color: var(--acid);
+        }
+
+        .header-note,
+        .hero-index,
+        .eyebrow,
+        .hero-bottom,
+        .footer-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.17em;
+            line-height: 1.6;
+            text-transform: uppercase;
+        }
+
+        .header-note {
+            color: var(--muted);
+        }
+
+        .hero-content {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            padding-block: 70px 100px;
+        }
+
+        .hero-copy {
+            width: min(630px, 60%);
+            padding-block: 26px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 29px;
+            color: var(--acid);
+        }
+
+        .eyebrow::before {
+            width: 28px;
+            height: 1px;
+            background: currentColor;
+            content: "";
+        }
+
+        h1 {
+            max-width: 720px;
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(58px, 8.3vw, 118px);
+            font-weight: 400;
+            letter-spacing: -0.065em;
+            line-height: 0.94;
+        }
+
+        h1 span {
+            color: var(--acid);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            max-width: 420px;
+            margin: 30px 0 0;
+            color: #c2cbc0;
+            font-size: clamp(15px, 1.3vw, 18px);
+            line-height: 1.75;
+        }
+
+        .hero-bottom {
+            display: flex;
+            min-height: 75px;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+        }
+
+        .hero-index {
+            color: var(--acid);
+        }
+
+        .scroll-cue {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .scroll-cue svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .site-footer {
+            display: grid;
+            grid-template-columns: minmax(240px, 1.3fr) minmax(220px, 1fr) auto;
+            gap: 50px;
+            align-items: end;
+            padding-block: 44px 38px;
+        }
+
+        .footer-brand {
+            align-self: start;
+        }
+
+        .footer-brand .wordmark {
+            margin-bottom: 18px;
+        }
+
+        .footer-description {
+            max-width: 390px;
+            margin: 0;
+            color: #aab4a8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-label {
+            display: block;
+            margin-bottom: 12px;
+            color: #829084;
+        }
+
+        .footer-contact {
+            justify-self: end;
+            text-align: right;
         }
 
         .social-link {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 14px 32px;
-            font-size: 18px;
-            font-weight: 600;
-            color: white;
-            background-color: #1185fe;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 13px;
             text-decoration: none;
-            border-radius: 8px;
-            transition: background-color 0.3s ease, transform 0.2s ease;
+            transition: color 160ms ease;
         }
 
         .social-link:hover {
-            background-color: #0a6fd8;
-            transform: translateY(-2px);
-        }
-
-        .social-link:active {
-            transform: translateY(0);
+            color: var(--acid);
         }
 
         .social-icon {
-            width: 24px;
-            height: 24px;
+            width: 21px;
+            height: 21px;
         }
 
-        /* Mobile responsiveness */
-        @media (max-width: 768px) {
-            .social-link {
-                padding: 12px 28px;
-                font-size: 16px;
+        .copyright {
+            grid-column: 1 / -1;
+            margin: 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            color: #829084;
+            font-size: 11px;
+        }
+
+        @media (max-width: 760px) {
+            .hero {
+                min-height: 700px;
+                min-height: 100svh;
+            }
+
+            .site-header,
+            .hero-content,
+            .hero-bottom,
+            .site-footer {
+                width: min(100% - 40px, 600px);
+            }
+
+            .site-header {
+                min-height: 78px;
+            }
+
+            .header-note {
+                max-width: 120px;
+                text-align: right;
+            }
+
+            .hero::after {
+                background:
+                    linear-gradient(90deg, rgb(13 23 19 / 82%) 0%, rgb(13 23 19 / 52%) 70%, rgb(13 23 19 / 24%) 100%),
+                    linear-gradient(180deg, rgb(13 23 19 / 16%) 0%, transparent 48%, rgb(13 23 19 / 36%) 100%);
+            }
+
+            .hero-content {
+                padding-block: 50px 72px;
+            }
+
+            .hero-copy {
+                width: 100%;
+                max-width: 540px;
+            }
+
+            h1 {
+                font-size: clamp(60px, 13vw, 92px);
+            }
+
+            .site-footer {
+                grid-template-columns: 1fr 1fr;
+                gap: 34px 20px;
+                padding-block: 34px 28px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-contact {
+                justify-self: start;
+                text-align: left;
             }
         }
 
-        @media (max-width: 480px) {
-            .social-link {
-                padding: 12px 24px;
-                font-size: 15px;
+        @media (max-width: 420px) {
+            .header-note {
+                max-width: 105px;
+                font-size: 9px;
+            }
+
+            .wordmark {
+                gap: 9px;
+                font-size: 13px;
+            }
+
+            .hero-bottom {
+                font-size: 9px;
+                letter-spacing: 0.12em;
+            }
+
+            .site-footer {
+                grid-template-columns: 1fr;
+                gap: 26px;
+            }
+
+            .footer-brand,
+            .copyright {
+                grid-column: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
 </head>
 <body>
-    <div class="background"></div>
-    <div class="container">
-        <div class="social-holder">
-            <a href="https://bsky.app/profile/criticalreal.bsky.social" class="social-link" target="_blank" rel="noopener noreferrer">
-                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <a class="skip-link" href="#main">Skip the intro...</a>
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <canvas class="landscape" aria-hidden="true"></canvas>
+
+            <header class="site-header">
+                <a class="wordmark" href="#main" aria-label="Critical Real — Front page">
+                    <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <path d="M16 2.5 29.5 10v12L16 29.5 2.5 22V10L16 2.5Z" stroke="currentColor"/>
+                        <path d="M16 2.5v13.6m0 0L2.5 10m13.5 6.1L29.5 10M16 16.1v13.4" stroke="currentColor" opacity=".8"/>
+                        <circle cx="16" cy="16" r="2.1" fill="currentColor"/>
+                    </svg>
+                    Critical Real
+                </a>
+                <span class="header-note">We keep it critical and real</span>
+            </header>
+
+            <div class="hero-content">
+                <div class="hero-copy">
+                    <p class="eyebrow">Past Present Future</p>
+                    <h1 id="hero-title">Future<br>is <span>present for the past.</span></h1>
+                    <p class="hero-description">
+                        Critical real takes future as seriously as the past to keep the present conditions sustainable.
+                    </p>
+                </div>
+            </div>
+
+            <div class="hero-bottom">
+                <span class="hero-index">Keep it real</span>
+                <span class="scroll-cue">
+                    Critical Real Oy
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M8 2.5v10m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.2"/>
+                    </svg>
+                </span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <a class="wordmark" href="#main">
+                <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 2.5 29.5 10v12L16 29.5 2.5 22V10L16 2.5Z" stroke="currentColor"/>
+                    <path d="M16 2.5v13.6m0 0L2.5 10m13.5 6.1L29.5 10M16 16.1v13.4" stroke="currentColor" opacity=".8"/>
+                    <circle cx="16" cy="16" r="2.1" fill="currentColor"/>
+                </svg>
+                Critical Real
+            </a>
+            <p class="footer-description">
+                Reimagining tomorrow through playful disruption with transformative, human-centric ecosystems that turn civic challenges into shared wins.
+            </p>
+        </div>
+        <div class="footer-detail">
+            <span class="footer-label">Based</span>
+            <p class="footer-description">Nordics<br>Decentralized for resilience</p>
+        </div>
+        <div class="footer-contact">
+            <span class="footer-label">Contacts</span>
+            <a class="social-link" href="https://bsky.app/profile/criticalreal.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Ota yhteyttä Blueskyssä, @criticalreal.bsky.social">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/>
                 </svg>
                 @criticalreal.bsky.social
             </a>
         </div>
-    </div>
+        <p class="copyright">© <span id="year">2026</span> Critical Real Oy</p>
+    </footer>
+
     <script>
-        // Analytics or tracking can be added here if needed
+        (() => {
+            const canvas = document.querySelector(".landscape");
+            const context = canvas.getContext("2d");
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const characters = "アカサタナハマヤラワ012345789+×=∴";
+            let width = 0;
+            let height = 0;
+            let pixelRatio = 1;
+            let streams = [];
+            let frame = 0;
+            let animationFrame;
+
+            function resize() {
+                window.cancelAnimationFrame(animationFrame);
+                const bounds = canvas.getBoundingClientRect();
+                pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+                width = bounds.width;
+                height = bounds.height;
+                canvas.width = Math.round(width * pixelRatio);
+                canvas.height = Math.round(height * pixelRatio);
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+                const gap = width < 600 ? 23 : 29;
+                streams = Array.from({ length: Math.ceil(width / gap) }, (_, index) => ({
+                    x: index * gap + Math.random() * 12,
+                    offset: Math.random() * height,
+                    speed: 0.35 + Math.random() * 0.8,
+                    length: 5 + Math.floor(Math.random() * 11),
+                    opacity: 0.09 + Math.random() * 0.2
+                }));
+                draw();
+            }
+
+            function drawVillage() {
+                const scale = Math.min(width / 780, height / 600, 1.2);
+                const cx = width * 0.76;
+                const base = height * 0.79;
+                const houseWidth = 72 * scale;
+                const houseHeight = 48 * scale;
+
+                context.save();
+                context.translate(cx, base);
+                context.globalAlpha = 0.86;
+
+                const ground = context.createLinearGradient(0, -50 * scale, 0, 170 * scale);
+                ground.addColorStop(0, "rgba(110, 150, 100, 0.12)");
+                ground.addColorStop(1, "rgba(12, 27, 21, 0.02)");
+                context.fillStyle = ground;
+                context.beginPath();
+                context.moveTo(-width, -38 * scale);
+                context.quadraticCurveTo(-120 * scale, -78 * scale, 0, -34 * scale);
+                context.quadraticCurveTo(180 * scale, -2 * scale, width, -55 * scale);
+                context.lineTo(width, height);
+                context.lineTo(-width, height);
+                context.closePath();
+                context.fill();
+
+                context.strokeStyle = "rgba(205, 239, 154, 0.17)";
+                context.lineWidth = 1;
+                context.beginPath();
+                context.moveTo(-width, -40 * scale);
+                context.quadraticCurveTo(-140 * scale, -81 * scale, 0, -36 * scale);
+                context.quadraticCurveTo(180 * scale, -2 * scale, width, -58 * scale);
+                context.stroke();
+
+                function tree(x, y, size) {
+                    context.fillStyle = "rgba(16, 33, 25, 0.92)";
+                    context.fillRect(x - 1.5 * size, y, 3 * size, 15 * size);
+                    context.fillStyle = "rgba(29, 55, 37, 0.96)";
+                    context.beginPath();
+                    context.moveTo(x, y - 25 * size);
+                    context.lineTo(x - 12 * size, y + 1 * size);
+                    context.lineTo(x + 12 * size, y + 1 * size);
+                    context.closePath();
+                    context.fill();
+                    context.beginPath();
+                    context.moveTo(x, y - 15 * size);
+                    context.lineTo(x - 15 * size, y + 10 * size);
+                    context.lineTo(x + 15 * size, y + 10 * size);
+                    context.closePath();
+                    context.fill();
+                }
+
+                function house(x, y, size, lit) {
+                    const w = houseWidth * size;
+                    const h = houseHeight * size;
+                    context.fillStyle = "rgba(14, 28, 22, 0.96)";
+                    context.fillRect(x - w / 2, y - h, w, h);
+                    context.beginPath();
+                    context.moveTo(x - w * 0.62, y - h);
+                    context.lineTo(x, y - h - h * 0.72);
+                    context.lineTo(x + w * 0.62, y - h);
+                    context.closePath();
+                    context.fill();
+                    context.fillStyle = lit ? "rgba(201, 239, 154, 0.76)" : "rgba(201, 239, 154, 0.28)";
+                    context.fillRect(x - w * 0.22, y - h * 0.64, w * 0.13, h * 0.2);
+                    context.fillRect(x + w * 0.1, y - h * 0.64, w * 0.13, h * 0.2);
+                    context.fillStyle = "rgba(13, 23, 18, 0.95)";
+                    context.fillRect(x - w * 0.07, y - h * 0.35, w * 0.15, h * 0.35);
+                }
+
+                tree(-230 * scale, -18 * scale, 1.3 * scale);
+                tree(-164 * scale, -10 * scale, 0.9 * scale);
+                house(-96 * scale, -24 * scale, 0.78, false);
+                house(-12 * scale, -21 * scale, 1.05, true);
+                house(94 * scale, -29 * scale, 0.84, false);
+                tree(162 * scale, -23 * scale, 1.15 * scale);
+                tree(229 * scale, -34 * scale, 0.82 * scale);
+
+                context.strokeStyle = "rgba(201, 239, 154, 0.24)";
+                context.lineWidth = 1;
+                context.beginPath();
+                context.moveTo(6 * scale, -20 * scale);
+                context.bezierCurveTo(8 * scale, 25 * scale, -42 * scale, 48 * scale, -65 * scale, 135 * scale);
+                context.stroke();
+                context.restore();
+            }
+
+            function draw() {
+                if (!context || !width || !height) return;
+                context.clearRect(0, 0, width, height);
+
+                const glow = context.createRadialGradient(width * 0.77, height * 0.7, 0, width * 0.77, height * 0.7, width * 0.48);
+                glow.addColorStop(0, "rgba(108, 151, 92, 0.19)");
+                glow.addColorStop(1, "rgba(108, 151, 92, 0)");
+                context.fillStyle = glow;
+                context.fillRect(0, 0, width, height);
+
+                const fontSize = width < 600 ? 11 : 13;
+                context.font = `${fontSize}px monospace`;
+                context.textAlign = "center";
+                const targetX = width * 0.76;
+                const targetY = height * 0.76;
+
+                streams.forEach((stream) => {
+                    for (let index = 0; index < stream.length; index += 1) {
+                        const rawY = (stream.offset + index * fontSize * 1.45 + frame * stream.speed) % (height + 120) - 60;
+                        const progress = Math.max(0, Math.min(1, rawY / targetY));
+                        const x = stream.x + (targetX - stream.x) * progress * 0.23;
+                        const y = rawY;
+                        const fade = Math.max(0.06, 1 - progress * 0.8);
+                        const char = characters[Math.floor((stream.offset + index * 7 + frame * 0.02) % characters.length)];
+                        context.fillStyle = `rgba(201, 239, 154, ${stream.opacity * fade})`;
+                        context.fillText(char, x, y);
+                    }
+
+                    const headY = (stream.offset + frame * stream.speed) % (height + 120) - 30;
+                    const progress = Math.max(0, Math.min(1, headY / targetY));
+                    const headX = stream.x + (targetX - stream.x) * progress * 0.23;
+                    context.fillStyle = `rgba(225, 255, 195, ${stream.opacity * 1.7})`;
+                    context.fillText(characters[Math.floor((stream.offset + frame * 0.03) % characters.length)], headX, headY);
+                });
+
+                drawVillage();
+
+                if (!reducedMotion.matches) {
+                    frame += 1;
+                    animationFrame = window.requestAnimationFrame(draw);
+                }
+            }
+
+            const year = document.getElementById("year");
+            year.textContent = String(new Date().getFullYear());
+
+            window.addEventListener("resize", resize, { passive: true });
+            reducedMotion.addEventListener("change", () => {
+                window.cancelAnimationFrame(animationFrame);
+                draw();
+            });
+            resize();
+        })();
     </script>
 </body>
 </html>
